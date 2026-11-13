@@ -18,10 +18,14 @@
                 </f:switch>
             </f:if>
 
+            <f:variable name="positionClass"><f:if condition="{data.header_position}">ce-headline-{data.header_position}</f:if></f:variable>
+            <f:variable name="headerClass">{positionClass}<f:if condition="{data.tx_conn_t3wtk_base_header_class}"> {data.tx_conn_t3wtk_base_header_class}</f:if></f:variable>
+            <f:variable name="subheaderClass">{positionClass}<f:if condition="{data.tx_conn_t3wtk_base_subheader_class}"> {data.tx_conn_t3wtk_base_subheader_class}</f:if></f:variable>
+
             <f:render partial="Header/Header" arguments="{
                 header: header,
                 layout: data.header_layout,
-                positionClass: '{f:if(condition: data.header_position, then: \'ce-headline-{data.header_position}\')}',
+                positionClass: headerClass,
                 link: data.header_link,
                 default: settings.defaultHeaderType}" />
 
@@ -29,7 +33,7 @@
                 <f:render partial="Header/SubHeader" arguments="{
                     subheader: subheader,
                     layout: data.header_layout,
-                    positionClass: '{f:if(condition: data.header_position, then: \'ce-headline-{data.header_position}\')}',
+                    positionClass: subheaderClass,
                     default: settings.defaultHeaderType}" />
             </f:if>
 
