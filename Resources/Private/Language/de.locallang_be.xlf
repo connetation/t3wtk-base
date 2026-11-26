@@ -63,6 +63,14 @@
                 <source>Image Display</source>
                 <target>Bilddarstellung</target>
             </trans-unit>
+            <trans-unit id="bg_overlay_color">
+                <source>Image Overlay</source>
+                <target>Bild-Overlay</target>
+            </trans-unit>
+            <trans-unit id="bg_overlay_color.description">
+                <source>Color layer between image and content. Use the opacity slider to control how strongly it tints the image.</source>
+                <target>Farbebene zwischen Bild und Inhalt. Mit dem Deckkraft-Regler wird gesteuert, wie stark das Bild eingefärbt wird.</target>
+            </trans-unit>
             <trans-unit id="bg_mode.cover">
                 <source>Cover</source>
                 <target>Ausfüllen</target>

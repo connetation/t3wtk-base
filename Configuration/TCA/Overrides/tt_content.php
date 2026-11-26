@@ -95,6 +95,17 @@ ExtensionManagementUtility::addTCAcolumns('tt_content', [
             'maxitems' => 1,
         ],
     ],
+    // Adds overlay between image and content color+opacity for adjustable level.
+    'tx_conn_t3wtk_base_bg_overlay_color' => [
+        'label'       => 'LLL:EXT:conn_t3wtk_base/Resources/Private/Language/locallang_be.xlf:bg_overlay_color',
+        'description' => 'LLL:EXT:conn_t3wtk_base/Resources/Private/Language/locallang_be.xlf:bg_overlay_color.description',
+        'displayCond' => 'FIELD:tx_conn_t3wtk_base_bg_type:=:image',
+        'config'      => [
+            'type'    => 'color',
+            'opacity' => true,
+            'default' => '',
+        ],
+    ],
     'tx_conn_t3wtk_base_bg_mode' => [
         'label'       => 'LLL:EXT:conn_t3wtk_base/Resources/Private/Language/locallang_be.xlf:bg_mode',
         'displayCond' => 'FIELD:tx_conn_t3wtk_base_bg_type:=:image',

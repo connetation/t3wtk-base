@@ -62,6 +62,12 @@
             <trans-unit id="bg_mode">
                 <source>Image Display</source>
             </trans-unit>
+            <trans-unit id="bg_overlay_color">
+                <source>Image Overlay</source>
+            </trans-unit>
+            <trans-unit id="bg_overlay_color.description">
+                <source>Color layer between image and content. Use the opacity slider to control how strongly it tints the image.</source>
+            </trans-unit>
             <trans-unit id="bg_mode.cover">
                 <source>Cover</source>
             </trans-unit>

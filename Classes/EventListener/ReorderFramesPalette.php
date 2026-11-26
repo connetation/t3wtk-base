@@ -56,7 +56,8 @@ final class ReorderFramesPalette
         }
 
         $rows[] = 'tx_conn_t3wtk_base_bg_type';
-        $rows[] = 'tx_conn_t3wtk_base_bg_color,tx_conn_t3wtk_base_bg_text_color,tx_conn_t3wtk_base_bg_image,tx_conn_t3wtk_base_bg_mode';
+        $rows[] = 'tx_conn_t3wtk_base_bg_image';
+        $rows[] = 'tx_conn_t3wtk_base_bg_color,tx_conn_t3wtk_base_bg_text_color,tx_conn_t3wtk_base_bg_mode,tx_conn_t3wtk_base_bg_overlay_color';
         $rows[] = 'tx_conn_t3wtk_base_bg_padding_before,tx_conn_t3wtk_base_bg_padding_after';
         $rows[] = 'space_before_class,space_after_class';
 
