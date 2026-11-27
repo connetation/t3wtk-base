@@ -1,11 +1,12 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:conn="http://typo3.org/ns/Connetation/T3wtkBase/ViewHelpers"
       xmlns:e="http://typo3.org/ns/DERHANSEN/SfEventMgt/ViewHelpers"
       data-namespace-typo3-fluid="true">
 <div class="row g-0 conn-event-list-item" style="cursor: default; --i: {iterator.index}">
     <f:if condition="!{settings.hideEventImage} && {registration.event.firstListViewImage}">
         <div class="col-4 col-sm-3">
             <div class="ratio ratio-16x9 overflow-hidden rounded-start h-100">
-                <f:image src="{registration.event.firstListViewImage.uid}" treatIdAsReference="1" class="object-fit-cover w-100 h-100" alt="{registration.event.title}" />
+                {conn:aiLabel(file: registration.event.firstListViewImage)}
+                <f:image src="{registration.event.firstListViewImage.uid}" treatIdAsReference="1" class="object-fit-cover w-100 h-100" alt="{conn:aiAlt(file: registration.event.firstListViewImage, alt: registration.event.title)}" />
             </div>
         </div>
     </f:if>

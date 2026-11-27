@@ -1,4 +1,4 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:conn="http://typo3.org/ns/Connetation/T3wtkBase/ViewHelpers"
       xmlns:e="http://typo3.org/ns/DERHANSEN/SfEventMgt/ViewHelpers"
       data-namespace-typo3-fluid="true">
 
@@ -15,7 +15,8 @@
 
         <f:if condition="{event.firstDetailViewImage}">
             <div class="ratio ratio-21x9 overflow-hidden rounded mb-4">
-                <f:image src="{event.firstDetailViewImage.uid}" treatIdAsReference="1" class="object-fit-cover w-100 h-100" alt="{event.title}" />
+                {conn:aiLabel(file: event.firstDetailViewImage)}
+                <f:image src="{event.firstDetailViewImage.uid}" treatIdAsReference="1" class="object-fit-cover w-100 h-100" alt="{conn:aiAlt(file: event.firstDetailViewImage, alt: event.title)}" />
             </div>
         </f:if>
 

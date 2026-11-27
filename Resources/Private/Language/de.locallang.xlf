@@ -11,6 +11,14 @@
                 <source>Page</source>
                 <target>Seite</target>
             </trans-unit>
+            <trans-unit id="ai.label.generated">
+                <source>AI-generated</source>
+                <target>KI-generiert</target>
+            </trans-unit>
+            <trans-unit id="ai.label.modified">
+                <source>AI-modified</source>
+                <target>KI-bearbeitet</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

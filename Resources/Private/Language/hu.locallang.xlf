@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="hu" datatype="plaintext" original="EXT:conn_t3wtk_base/Resources/Private/Language/locallang.xlf">
+        <header/>
+        <body>
+            <trans-unit id="ai.label.generated">
+                <source>AI-generated</source>
+                <target>MI által generált</target>
+            </trans-unit>
+            <trans-unit id="ai.label.modified">
+                <source>AI-modified</source>
+                <target>MI-vel módosított</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

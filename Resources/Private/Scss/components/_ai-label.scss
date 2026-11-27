@@ -1,0 +1,82 @@
+/*
+ * This file is part of the Connetation TYPO3 Web Toolkit - T3WTK.
+ *
+ * Copyright (c) Connetation Web Engineering GmbH
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+// ─────────────────────────────────────────────
+// AI label — EU AI Act Art. 50 (<conn:aiLabel>)
+// Fixed dark backdrop so the badge stays legible on any image;
+// override per project via --conn-ai-bg / --conn-ai-color.
+// ─────────────────────────────────────────────
+.conn-ai {
+    position: relative;
+    display: block;
+
+    // Keep inline images from leaving a baseline gap below the wrapper
+    > img,
+    > picture,
+    > a {
+        display: block;
+    }
+}
+
+.conn-ai__badge {
+    --conn-ai-offset: 0.5rem;
+
+    position: absolute;
+    z-index: 2;
+    display: inline-flex;
+    gap: 0.3em;
+    align-items: center;
+    max-width: calc(100% - 2 * var(--conn-ai-offset));
+    padding: 0.25em 0.55em;
+    border-radius: var(--bs-border-radius-sm, 0.25rem);
+    background: var(--conn-ai-bg, rgb(0 0 0 / 72%));
+    color: var(--conn-ai-color, #fff);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+
+    &--icon { padding: 0.3em; }
+}
+
+// Badge-only mode inside Bootstrap .ratio boxes: undo `.ratio > *` (inset 0, 100% size)
+.ratio > .conn-ai__badge {
+    inset: auto;
+    width: auto;
+    height: auto;
+}
+
+// Doubled class so the position wins over the .ratio reset above
+.conn-ai__badge.conn-ai__badge--top-left { top: var(--conn-ai-offset); left: var(--conn-ai-offset); }
+.conn-ai__badge.conn-ai__badge--top-right { top: var(--conn-ai-offset); right: var(--conn-ai-offset); }
+.conn-ai__badge.conn-ai__badge--bottom-left { bottom: var(--conn-ai-offset); left: var(--conn-ai-offset); }
+.conn-ai__badge.conn-ai__badge--bottom-right { right: var(--conn-ai-offset); bottom: var(--conn-ai-offset); }
+
+.conn-ai__icon {
+    flex: 0 0 auto;
+    width: 1.15em;
+    height: 1.15em;
+    object-fit: contain;
+}
+
+.conn-ai__text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

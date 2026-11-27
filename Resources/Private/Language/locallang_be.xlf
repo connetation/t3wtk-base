@@ -400,6 +400,27 @@
             <trans-unit id="media_radius.description">
                 <source>Corner radius of the images and videos. "Theme default" follows the site setting Theme &amp; Colors → Shape → Corner radius.</source>
             </trans-unit>
+            <trans-unit id="ai_content">
+                <source>AI content (EU AI Act)</source>
+            </trans-unit>
+            <trans-unit id="ai_content.description">
+                <source>Mark images, videos or audio that were generated or substantially modified by AI. The frontend then shows the AI label configured in the site settings (AI labelling).</source>
+            </trans-unit>
+            <trans-unit id="ai_content.reference.description">
+                <source>Overrides the AI marking of the file for this usage only. "Inherit" uses the value from the file metadata.</source>
+            </trans-unit>
+            <trans-unit id="ai_content.inherit">
+                <source>Inherit from file</source>
+            </trans-unit>
+            <trans-unit id="ai_content.none">
+                <source>Not AI content</source>
+            </trans-unit>
+            <trans-unit id="ai_content.generated">
+                <source>AI-generated</source>
+            </trans-unit>
+            <trans-unit id="ai_content.modified">
+                <source>AI-modified</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

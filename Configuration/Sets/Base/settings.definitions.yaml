@@ -95,6 +95,10 @@ categories:
   conn.social:
     label: 'Social Media'
 
+  # ═══ AI LABELLING — EU AI Act Art. 50 ═══
+  conn.ai:
+    label: 'AI labelling (EU AI Act)'
+
 settings:
 
   # ══ STANDARD — global theme/color/system settings ═════════════════════════
@@ -2033,3 +2037,62 @@ settings:
     type: int
     default: 0
     category: conn.social
+
+  # ══ AI LABELLING — EU AI Act Art. 50 ═════════════════════════════════════
+  # Files are marked in Filelist (metadata) or per usage (image reference):
+  # field "AI content". Rendered by <conn:aiLabel> / <conn:aiAlt>.
+  ai.label.enabled:
+    label: 'Show AI label'
+    description: 'Show a visible label on images marked as AI-generated or AI-modified. Disable only if the site discloses AI content in another way.'
+    type: bool
+    default: true
+    category: conn.ai
+
+  ai.label.display:
+    label: 'Label display'
+    type: string
+    default: 'iconText'
+    category: conn.ai
+    enum:
+      iconText: 'Icon + text'
+      icon: 'Icon only (text for screen readers)'
+      text: 'Text only'
+
+  ai.label.position:
+    label: 'Label position'
+    type: string
+    default: 'bottom-right'
+    category: conn.ai
+    enum:
+      top-left: 'Top left'
+      top-right: 'Top right'
+      bottom-left: 'Bottom left'
+      bottom-right: 'Bottom right'
+
+  ai.label.icon:
+    label: 'Label icon'
+    description: 'EXT: path, absolute path (/fileadmin/…), or full URL (e.g. the EU AI content icon). Leave empty for the built-in sparkle icon, which follows the label text color.'
+    type: string
+    default: ''
+    category: conn.ai
+
+  ai.label.textGenerated:
+    label: 'Text – AI-generated'
+    description: 'Leave empty to use the built-in translation in the page language (en, de, hr, es, it, fr, sl, hu, cs; others fall back to English). Plain text is used for every language. For multi-language sites use an LLL:EXT:your_sitepackage/Resources/Private/Language/locallang.xlf:key reference.'
+    type: string
+    default: ''
+    category: conn.ai
+
+  ai.label.textModified:
+    label: 'Text – AI-modified'
+    description: 'Same as above, for images marked as AI-modified.'
+    type: string
+    default: ''
+    category: conn.ai
+
+  ai.label.appendToAlt:
+    label: 'Append label to alt text'
+    description: 'Adds the label to the image alt text, e.g. "Team photo (AI-generated)", so screen reader users get the disclosure too (Art. 50(5) accessibility). The visible badge is then hidden from screen readers to avoid double announcement.'
+    type: bool
+    default: true
+    category: conn.ai

@@ -23,6 +23,8 @@ declare(strict_types=1);
 
 namespace Connetation\T3wtkBase\ViewHelpers;
 
+use Connetation\T3wtkBase\Service\AiContentService;
+use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Imaging\ImageManipulation\Area;
 use TYPO3\CMS\Core\Imaging\ImageManipulation\CropVariantCollection;
 use TYPO3\CMS\Core\Resource\FileInterface;
@@ -58,6 +60,12 @@ final class ResponsiveImageViewHelper extends AbstractTagBasedViewHelper
 {
     protected $tagName = 'img';
 
+    public function __construct(
+        private readonly AiContentService $aiContentService,
+    ) {
+        parent::__construct();
+    }
+
     public function initializeArguments(): void
     {
         parent::initializeArguments();
@@ -84,7 +92,11 @@ final class ResponsiveImageViewHelper extends AbstractTagBasedViewHelper
             return '';
         }
 
-        $this->tag->addAttribute('alt', (string)$this->arguments['alt']);
+        // EU AI Act Art. 50(5): marked files get the localized AI label appended to alt
+        $request = $this->renderingContext->hasAttribute(ServerRequestInterface::class)
+            ? $this->renderingContext->getAttribute(ServerRequestInterface::class)
+            : null;
+        $this->tag->addAttribute('alt', $this->aiContentService->appendToAlt((string)$this->arguments['alt'], $this->arguments['image'], $request));
         if ($this->arguments['title'] !== '') {
             $this->tag->addAttribute('title', (string)$this->arguments['title']);
         }

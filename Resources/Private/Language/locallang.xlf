@@ -9,6 +9,12 @@
             <trans-unit id="pagination.page">
                 <source>Page</source>
             </trans-unit>
+            <trans-unit id="ai.label.generated">
+                <source>AI-generated</source>
+            </trans-unit>
+            <trans-unit id="ai.label.modified">
+                <source>AI-modified</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

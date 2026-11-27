@@ -409,6 +409,34 @@
                 <source>Corner radius of the images and videos. "Theme default" follows the site setting Theme &amp; Colors → Shape → Corner radius.</source>
                 <target>Eckenradius der Bilder und Videos. „Theme-Standard“ folgt der Site-Einstellung Theme &amp; Farben → Form → Eckenradius.</target>
             </trans-unit>
+            <trans-unit id="ai_content">
+                <source>AI content (EU AI Act)</source>
+                <target>KI-Inhalt (EU AI Act)</target>
+            </trans-unit>
+            <trans-unit id="ai_content.description">
+                <source>Mark images, videos or audio that were generated or substantially modified by AI. The frontend then shows the AI label configured in the site settings (AI labelling).</source>
+                <target>Bilder, Videos oder Audio kennzeichnen, die mit KI erzeugt oder wesentlich verändert wurden. Im Frontend wird dann das in den Site-Einstellungen (KI-Kennzeichnung) konfigurierte KI-Label angezeigt.</target>
+            </trans-unit>
+            <trans-unit id="ai_content.reference.description">
+                <source>Overrides the AI marking of the file for this usage only. "Inherit" uses the value from the file metadata.</source>
+                <target>Überschreibt die KI-Kennzeichnung der Datei nur für diese Verwendung. „Von Datei übernehmen“ verwendet den Wert aus den Datei-Metadaten.</target>
+            </trans-unit>
+            <trans-unit id="ai_content.inherit">
+                <source>Inherit from file</source>
+                <target>Von Datei übernehmen</target>
+            </trans-unit>
+            <trans-unit id="ai_content.none">
+                <source>Not AI content</source>
+                <target>Kein KI-Inhalt</target>
+            </trans-unit>
+            <trans-unit id="ai_content.generated">
+                <source>AI-generated</source>
+                <target>KI-generiert</target>
+            </trans-unit>
+            <trans-unit id="ai_content.modified">
+                <source>AI-modified</source>
+                <target>KI-bearbeitet</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>
