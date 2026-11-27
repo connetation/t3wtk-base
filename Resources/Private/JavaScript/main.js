@@ -213,7 +213,7 @@ const initNewsCardReveal = () => {
             entry.target.classList.add('is-visible');
             obs.unobserve(entry.target);
         });
-    }, { threshold: 0.15 });
+    }, { threshold: 0 });
 
     groups.forEach(group => observer.observe(group));
 };
@@ -320,6 +320,39 @@ const initFormValidation = () => {
 // ─────────────────────────────────────────────
 // Init
 // ─────────────────────────────────────────────
+// EU AI Act label in GLightbox
+// The opened image is a new exposure of the content, so the badge rendered
+// next to its thumbnail (<conn:aiLabel>) is copied onto the lightbox image.
+// The badge is looked up from the trigger upwards; the search stops at the
+// first ancestor holding other lightbox triggers so a gallery's neighbouring
+// badges are never picked up.
+// ─────────────────────────────────────────────
+const findAiBadgeForTrigger = (trigger) => {
+    let node = trigger;
+    while (node && node !== document.body) {
+        const badge = node.querySelector(':scope > .conn-ai__badge');
+        if (badge) return badge;
+        const parent = node.parentElement;
+        if (!parent || parent.querySelectorAll('.glightbox').length > 1) return null;
+        node = parent;
+    }
+    return null;
+};
+
+const addAiLabelToLightboxSlide = (slideNode, trigger) => {
+    const media = slideNode?.querySelector('.gslide-media');
+    if (!media || !trigger || media.querySelector('.conn-ai__badge')) return;
+    const badge = findAiBadgeForTrigger(trigger);
+    if (!badge) return;
+
+    const clone = badge.cloneNode(true);
+    // The lightbox image has no labelled alt text, so the badge must be announced here.
+    clone.removeAttribute('aria-hidden');
+    media.classList.add('conn-ai-host');
+    media.appendChild(clone);
+};
+
+// ─────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
     ConnTheme.init();
     initBootstrapComponents();
@@ -335,5 +368,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (current.trigger?.dataset.autoplay === '1' && current.player) {
             current.player.play();
         }
+    });
+
+    lightbox.on('slide_after_load', ({ slideNode, trigger }) => {
+        addAiLabelToLightboxSlide(slideNode, trigger);
     });
 });

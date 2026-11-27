@@ -15,7 +15,7 @@
 
         <f:if condition="{event.firstDetailViewImage}">
             <div class="ratio ratio-21x9 overflow-hidden rounded mb-4">
-                {conn:aiLabel(file: event.firstDetailViewImage)}
+                {conn:aiLabel(file: event.firstDetailViewImage, labelledByAlt: 1)}
                 <f:image src="{event.firstDetailViewImage.uid}" treatIdAsReference="1" class="object-fit-cover w-100 h-100" alt="{conn:aiAlt(file: event.firstDetailViewImage, alt: event.title)}" />
             </div>
         </f:if>

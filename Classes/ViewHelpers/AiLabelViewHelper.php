@@ -49,8 +49,10 @@ final class AiLabelViewHelper extends AbstractViewHelper
     protected $escapeOutput = false;
     protected $escapeChildren = false;
 
-    private const DEFAULT_ICON = '<svg class="conn-ai__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">'
-        . '<path fill="currentColor" d="M10 2.5l1.9 5.6 5.6 1.9-5.6 1.9L10 17.5l-1.9-5.6L2.5 10l5.6-1.9zM18 14l1 2.9 2.9 1.1-2.9 1-1 3-1.1-3-2.9-1 2.9-1.1z"/>'
+    // EU "AI" icon (European Commission, free to use without attribution);
+    // letters are cut out so the icon follows the badge text colour.
+    private const DEFAULT_ICON = '<svg class="conn-ai__icon" viewBox="89.28 100.72 365.49 365.49" width="16" height="16" aria-hidden="true" focusable="false">'
+        . '<path fill="currentColor" fill-rule="evenodd" d="M272.03,100.72c100.92,0,182.74,81.82,182.74,182.75s-81.82,182.74-182.74,182.74-182.75-81.82-182.75-182.74,81.82-182.75,182.75-182.75 M170.79,353.74c-1.08,0-2.05-.43-2.92-1.31-.88-.87-1.31-1.84-1.31-2.92,0-.67.07-1.27.2-1.81l47.34-129.32c.4-1.48,1.24-2.79,2.52-3.93,1.27-1.14,3.05-1.71,5.34-1.71h29.81c2.28,0,4.06.57,5.34,1.71,1.27,1.14,2.11,2.45,2.52,3.93l47.14,129.32c.27.54.4,1.14.4,1.81,0,1.08-.44,2.05-1.31,2.92s-1.91,1.31-3.12,1.31h-24.78c-2.01,0-3.52-.5-4.53-1.51-1.01-1.01-1.65-1.91-1.91-2.72l-7.86-20.55h-53.78l-7.65,20.55c-.27.81-.88,1.71-1.81,2.72-.94,1.01-2.55,1.51-4.83,1.51h-24.78ZM218.13,299.96h37.47l-18.93-53.18-18.53,53.18Z M328.11,353.74c-1.48,0-2.69-.47-3.63-1.41-.94-.94-1.41-2.15-1.41-3.63v-130.93c0-1.48.47-2.68,1.41-3.63s2.15-1.41,3.63-1.41h26.99c1.48,0,2.68.47,3.63,1.41.94.94,1.41,2.15,1.41,3.63v130.93c0,1.48-.47,2.69-1.41,3.63-.94.94-2.15,1.41-3.63,1.41h-26.99Z"/>'
         . '</svg>';
 
     public function __construct(
@@ -62,6 +64,7 @@ final class AiLabelViewHelper extends AbstractViewHelper
         $this->registerArgument('file', 'mixed', 'FAL File / FileReference (core or Extbase)', true);
         $this->registerArgument('position', 'string', 'Override site setting: top-left | top-right | bottom-left | bottom-right', false, '');
         $this->registerArgument('class', 'string', 'Additional CSS classes for the wrapper', false, '');
+        $this->registerArgument('labelledByAlt', 'bool', 'Whether the image alt text already carries the label (conn:aiAlt / ResponsiveImage). Default: true when wrapping children, false in badge-only mode (background images).', false, null);
     }
 
     public function render(): string
@@ -72,8 +75,10 @@ final class AiLabelViewHelper extends AbstractViewHelper
             return $children;
         }
 
-        $badge = $this->renderBadge($label);
-        if (trim($children) === '') {
+        $badgeOnly = trim($children) === '';
+        $labelledByAlt = $this->arguments['labelledByAlt'] ?? !$badgeOnly;
+        $badge = $this->renderBadge($label, $label['appendToAlt'] && (bool)$labelledByAlt);
+        if ($badgeOnly) {
             return $badge;
         }
 
@@ -85,7 +90,7 @@ final class AiLabelViewHelper extends AbstractViewHelper
     /**
      * @param array{type: string, text: string, display: string, position: string, icon: string, appendToAlt: bool} $label
      */
-    private function renderBadge(array $label): string
+    private function renderBadge(array $label, bool $hideFromAssistiveTech): string
     {
         $position = (string)$this->arguments['position'] !== '' ? (string)$this->arguments['position'] : $label['position'];
         if (!in_array($position, ['top-left', 'top-right', 'bottom-left', 'bottom-right'], true)) {
@@ -102,9 +107,9 @@ final class AiLabelViewHelper extends AbstractViewHelper
         }
         $textClass = $display === 'icon' ? 'conn-ai__text visually-hidden' : 'conn-ai__text';
 
-        // When the label is already part of the alt text, hide the badge from
-        // assistive technology so it is not announced twice.
-        $aria = $label['appendToAlt'] ? ' aria-hidden="true"' : '';
+        // Hidden from assistive technology only when the alt text already
+        // carries the label; badges on background images must stay announced.
+        $aria = $hideFromAssistiveTech ? ' aria-hidden="true"' : '';
 
         return '<span class="conn-ai__badge conn-ai__badge--' . $position . ' conn-ai__badge--' . $display . '"'
             . ' data-ai-content="' . htmlspecialchars($label['type']) . '" title="' . $text . '"' . $aria . '>'

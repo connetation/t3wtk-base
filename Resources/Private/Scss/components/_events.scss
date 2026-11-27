@@ -138,13 +138,13 @@
 
 // ── Entrance animation ──────────────────────────────────────────────────────
 @media (prefers-reduced-motion: no-preference) {
-    .conn-event-cards .col,
-    .conn-event-cards .conn-event-list-item {
+    .frame[data-aos] .conn-event-cards .col,
+    .frame[data-aos] .conn-event-cards .conn-event-list-item {
         opacity: 0;
     }
 
-    .conn-event-cards.is-visible .col,
-    .conn-event-cards.is-visible .conn-event-list-item {
+    .frame[data-aos] .conn-event-cards.is-visible .col,
+    .frame[data-aos] .conn-event-cards.is-visible .conn-event-list-item {
         animation: conn-news-fade-in 0.4s ease-out both;
         animation-delay: calc(var(--i, 0) * 70ms);
     }

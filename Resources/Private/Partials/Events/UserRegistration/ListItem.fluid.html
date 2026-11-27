@@ -5,7 +5,7 @@
     <f:if condition="!{settings.hideEventImage} && {registration.event.firstListViewImage}">
         <div class="col-4 col-sm-3">
             <div class="ratio ratio-16x9 overflow-hidden rounded-start h-100">
-                {conn:aiLabel(file: registration.event.firstListViewImage)}
+                {conn:aiLabel(file: registration.event.firstListViewImage, labelledByAlt: 1)}
                 <f:image src="{registration.event.firstListViewImage.uid}" treatIdAsReference="1" class="object-fit-cover w-100 h-100" alt="{conn:aiAlt(file: registration.event.firstListViewImage, alt: registration.event.title)}" />
             </div>
         </div>

@@ -34,6 +34,7 @@ $ll = 'LLL:EXT:conn_t3wtk_base/Resources/Private/Language/locallang_be.xlf:';
 ExtensionManagementUtility::addTCAcolumns('sys_file_metadata', [
     'tx_conn_t3wtk_base_ai_content' => [
         'label' => $ll . 'ai_content',
+        'l10n_mode' => 'exclude',
         'description' => $ll . 'ai_content.description',
         'config' => [
             'type' => 'select',

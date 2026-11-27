@@ -2071,7 +2071,7 @@ settings:
 
   ai.label.icon:
     label: 'Label icon'
-    description: 'EXT: path, absolute path (/fileadmin/…), or full URL (e.g. the EU AI content icon). Leave empty for the built-in sparkle icon, which follows the label text color.'
+    description: 'EXT: path, absolute path (/fileadmin/…), or full URL (e.g. the EU AI content icon). Leave empty for the built-in EU "AI" icon (European Commission icon set), which follows the label text color.'
     type: string
     default: ''
     category: conn.ai
@@ -2092,7 +2092,7 @@ settings:
 
   ai.label.appendToAlt:
     label: 'Append label to alt text'
-    description: 'Adds the label to the image alt text, e.g. "Team photo (AI-generated)", so screen reader users get the disclosure too (Art. 50(5) accessibility). The visible badge is then hidden from screen readers to avoid double announcement.'
+    description: 'Adds the label to the image alt text, e.g. "Team photo (AI-generated)", so screen reader users get the disclosure too (Art. 50(5) accessibility). The visible badge is then hidden from screen readers to avoid double announcement; badges on background images (no alt text) are always announced.'
     type: bool
     default: true
     category: conn.ai
