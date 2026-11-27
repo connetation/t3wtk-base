@@ -2071,7 +2071,7 @@ settings:
 
   ai.label.icon:
     label: 'Label icon'
-    description: 'EXT: path, absolute path (/fileadmin/…), or full URL (e.g. the EU AI content icon). Leave empty for the built-in EU "AI" icon (European Commission icon set), which follows the label text color.'
+    description: 'EXT: path, absolute path (/fileadmin/…), or full URL (e.g. the EU AI content icon). Leave empty for the built-in EU "AI" icon (EXT:conn_t3wtk_base/Resources/Public/Icons/ai-label.svg, European Commission icon set), which is inlined and follows the label text color. Custom icons are rendered as <img>.'
     type: string
     default: ''
     category: conn.ai

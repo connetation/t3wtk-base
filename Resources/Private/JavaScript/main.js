@@ -321,13 +321,15 @@ const initFormValidation = () => {
 // Init
 // ─────────────────────────────────────────────
 // EU AI Act label in GLightbox
-// The opened image is a new exposure of the content, so the badge rendered
+// The opened image or video is a new exposure of the content, so the badge rendered
 // next to its thumbnail (<conn:aiLabel>) is copied onto the lightbox image.
-// The badge is looked up from the trigger upwards; the search stops at the
+// The badge is looked up inside the trigger, then from the trigger upwards; the search stops at the
 // first ancestor holding other lightbox triggers so a gallery's neighbouring
 // badges are never picked up.
 // ─────────────────────────────────────────────
 const findAiBadgeForTrigger = (trigger) => {
+    const inside = trigger.querySelector('.conn-ai__badge');
+    if (inside) return inside;
     let node = trigger;
     while (node && node !== document.body) {
         const badge = node.querySelector(':scope > .conn-ai__badge');

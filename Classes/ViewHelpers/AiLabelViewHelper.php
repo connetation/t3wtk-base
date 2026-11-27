@@ -25,6 +25,7 @@ namespace Connetation\T3wtkBase\ViewHelpers;
 
 use Connetation\T3wtkBase\Service\AiContentService;
 use Psr\Http\Message\ServerRequestInterface;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 /**
@@ -41,6 +42,11 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
  *
  *   <div class="slide position-relative">… {conn:aiLabel(file: slide.image)} …</div>
  *
+ * Notice mode (audio, or wherever an overlay would cover controls): renders the
+ * label as a block above the children instead of an overlay badge.
+ *
+ *   <conn:aiLabel file="{file}" mode="notice"><f:media file="{file}" … /></conn:aiLabel>
+ *
  * Renders the children unchanged when the file is not marked or the label is
  * disabled in the site settings (AI labelling).
  */
@@ -49,11 +55,12 @@ final class AiLabelViewHelper extends AbstractViewHelper
     protected $escapeOutput = false;
     protected $escapeChildren = false;
 
-    // EU "AI" icon (European Commission, free to use without attribution);
-    // letters are cut out so the icon follows the badge text colour.
-    private const DEFAULT_ICON = '<svg class="conn-ai__icon" viewBox="89.28 100.72 365.49 365.49" width="16" height="16" aria-hidden="true" focusable="false">'
-        . '<path fill="currentColor" fill-rule="evenodd" d="M272.03,100.72c100.92,0,182.74,81.82,182.74,182.75s-81.82,182.74-182.74,182.74-182.75-81.82-182.75-182.74,81.82-182.75,182.75-182.75 M170.79,353.74c-1.08,0-2.05-.43-2.92-1.31-.88-.87-1.31-1.84-1.31-2.92,0-.67.07-1.27.2-1.81l47.34-129.32c.4-1.48,1.24-2.79,2.52-3.93,1.27-1.14,3.05-1.71,5.34-1.71h29.81c2.28,0,4.06.57,5.34,1.71,1.27,1.14,2.11,2.45,2.52,3.93l47.14,129.32c.27.54.4,1.14.4,1.81,0,1.08-.44,2.05-1.31,2.92s-1.91,1.31-3.12,1.31h-24.78c-2.01,0-3.52-.5-4.53-1.51-1.01-1.01-1.65-1.91-1.91-2.72l-7.86-20.55h-53.78l-7.65,20.55c-.27.81-.88,1.71-1.81,2.72-.94,1.01-2.55,1.51-4.83,1.51h-24.78ZM218.13,299.96h37.47l-18.93-53.18-18.53,53.18Z M328.11,353.74c-1.48,0-2.69-.47-3.63-1.41-.94-.94-1.41-2.15-1.41-3.63v-130.93c0-1.48.47-2.68,1.41-3.63s2.15-1.41,3.63-1.41h26.99c1.48,0,2.68.47,3.63,1.41.94.94,1.41,2.15,1.41,3.63v130.93c0,1.48-.47,2.69-1.41,3.63-.94.94-2.15,1.41-3.63,1.41h-26.99Z"/>'
-        . '</svg>';
+    // Default icon: EU "AI" icon (European Commission, free to use without
+    // attribution). Single source of truth — replace this file to change it.
+    // It is inlined (not <img>) so fill="currentColor" follows the badge colour.
+    public const DEFAULT_ICON_FILE = 'EXT:conn_t3wtk_base/Resources/Public/Icons/ai-label.svg';
+
+    private static ?string $defaultIconMarkup = null;
 
     public function __construct(
         private readonly AiContentService $aiContentService,
@@ -65,6 +72,7 @@ final class AiLabelViewHelper extends AbstractViewHelper
         $this->registerArgument('position', 'string', 'Override site setting: top-left | top-right | bottom-left | bottom-right', false, '');
         $this->registerArgument('class', 'string', 'Additional CSS classes for the wrapper', false, '');
         $this->registerArgument('labelledByAlt', 'bool', 'Whether the image alt text already carries the label (conn:aiAlt / ResponsiveImage). Default: true when wrapping children, false in badge-only mode (background images).', false, null);
+        $this->registerArgument('mode', 'string', 'badge (overlay, default) | notice (block above the children, e.g. audio players)', false, 'badge');
     }
 
     public function render(): string
@@ -77,7 +85,19 @@ final class AiLabelViewHelper extends AbstractViewHelper
 
         $badgeOnly = trim($children) === '';
         $labelledByAlt = $this->arguments['labelledByAlt'] ?? !$badgeOnly;
-        $badge = $this->renderBadge($label, $label['appendToAlt'] && (bool)$labelledByAlt);
+        $hidden = $label['appendToAlt'] && (bool)$labelledByAlt;
+
+        if ($this->arguments['mode'] === 'notice') {
+            $notice = $this->renderNotice($label, $hidden);
+            if ($badgeOnly) {
+                return $notice;
+            }
+            $class = trim('conn-ai conn-ai--notice ' . (string)$this->arguments['class']);
+            return '<div class="' . htmlspecialchars($class) . '" data-ai-content="' . htmlspecialchars($label['type']) . '">'
+                . $notice . $children . '</div>';
+        }
+
+        $badge = $this->renderBadge($label, $hidden);
         if ($badgeOnly) {
             return $badge;
         }
@@ -96,15 +116,9 @@ final class AiLabelViewHelper extends AbstractViewHelper
         if (!in_array($position, ['top-left', 'top-right', 'bottom-left', 'bottom-right'], true)) {
             $position = 'bottom-right';
         }
-        $display = in_array($label['display'], ['icon', 'text', 'iconText'], true) ? $label['display'] : 'iconText';
+        $display = $this->display($label);
         $text = htmlspecialchars($label['text']);
-
-        $icon = '';
-        if ($display !== 'text') {
-            $icon = $label['icon'] !== ''
-                ? '<img class="conn-ai__icon" src="' . htmlspecialchars($label['icon']) . '" alt="" aria-hidden="true" width="16" height="16" />'
-                : self::DEFAULT_ICON;
-        }
+        $icon = $display !== 'text' ? $this->icon($label) : '';
         $textClass = $display === 'icon' ? 'conn-ai__text visually-hidden' : 'conn-ai__text';
 
         // Hidden from assistive technology only when the alt text already
@@ -114,6 +128,59 @@ final class AiLabelViewHelper extends AbstractViewHelper
         return '<span class="conn-ai__badge conn-ai__badge--' . $position . ' conn-ai__badge--' . $display . '"'
             . ' data-ai-content="' . htmlspecialchars($label['type']) . '" title="' . $text . '"' . $aria . '>'
             . $icon . '<span class="' . $textClass . '">' . $text . '</span></span>';
+    }
+
+    /**
+     * Block notice above a player. Always shows the text: an icon alone next to
+     * player controls is too easy to miss, and audio has no image to put it on.
+     *
+     * @param array{type: string, text: string, display: string, position: string, icon: string, appendToAlt: bool} $label
+     */
+    private function renderNotice(array $label, bool $hideFromAssistiveTech): string
+    {
+        $icon = $this->display($label) !== 'text' ? $this->icon($label) : '';
+        $aria = $hideFromAssistiveTech ? ' aria-hidden="true"' : '';
+
+        return '<p class="conn-ai__notice" data-ai-content="' . htmlspecialchars($label['type']) . '"' . $aria . '>'
+            . $icon . '<span class="conn-ai__text">' . htmlspecialchars($label['text']) . '</span></p>';
+    }
+
+    /**
+     * @param array{display: string} $label
+     */
+    private function display(array $label): string
+    {
+        return in_array($label['display'], ['icon', 'text', 'iconText'], true) ? $label['display'] : 'iconText';
+    }
+
+    /**
+     * @param array{icon: string} $label
+     */
+    private function icon(array $label): string
+    {
+        return $label['icon'] !== ''
+            ? '<img class="conn-ai__icon" src="' . htmlspecialchars($label['icon']) . '" alt="" aria-hidden="true" width="16" height="16" />'
+            : $this->defaultIcon();
+    }
+
+    /**
+     * Reads DEFAULT_ICON_FILE once and adds the attributes the badge needs.
+     * Custom icons (site setting ai.label.icon) stay <img>: inlining editor
+     * supplied SVG would also inline any script it contains.
+     */
+    private function defaultIcon(): string
+    {
+        if (self::$defaultIconMarkup !== null) {
+            return self::$defaultIconMarkup;
+        }
+        $path = GeneralUtility::getFileAbsFileName(self::DEFAULT_ICON_FILE);
+        $svg = $path !== '' && is_file($path) ? (string)file_get_contents($path) : '';
+        $svg = trim((string)preg_replace(['/<\?xml.*?\?>/s', '/<!--.*?-->/s'], '', $svg));
+        if (!str_starts_with($svg, '<svg')) {
+            return self::$defaultIconMarkup = '';
+        }
+        return self::$defaultIconMarkup = '<svg class="conn-ai__icon" width="16" height="16" aria-hidden="true" focusable="false"'
+            . substr($svg, 4);
     }
 
     private function getRequest(): ?ServerRequestInterface

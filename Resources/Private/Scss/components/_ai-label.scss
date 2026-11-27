@@ -73,7 +73,8 @@
 .conn-ai__badge.conn-ai__badge--bottom-left { bottom: var(--conn-ai-offset); left: var(--conn-ai-offset); }
 .conn-ai__badge.conn-ai__badge--bottom-right { right: var(--conn-ai-offset); bottom: var(--conn-ai-offset); }
 
-.conn-ai__badge .conn-ai__icon {
+.conn-ai__badge .conn-ai__icon,
+.conn-ai__notice .conn-ai__icon {
     position: static;
     flex: 0 0 auto;
     width: 1.15em;
@@ -85,4 +86,30 @@
 .conn-ai__text {
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+// ── Notice (audio) ──
+.conn-ai--notice {
+    display: block;
+}
+
+.conn-ai__notice {
+    display: inline-flex;
+    gap: 0.4em;
+    align-items: center;
+    margin: 0 0 0.5rem;
+    padding: 0.25em 0.6em;
+    border-radius: var(--bs-border-radius-sm, 0.25rem);
+    background: var(--conn-ai-bg, rgb(0 0 0 / 72%));
+    color: var(--conn-ai-color, #fff);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+// ── Video players ──
+.gvideo-container .conn-ai__badge.conn-ai__badge--bottom-left,
+.gvideo-container .conn-ai__badge.conn-ai__badge--bottom-right {
+    top: var(--conn-ai-offset);
+    bottom: auto;
 }

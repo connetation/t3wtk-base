@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:conn="http://typo3.org/ns/Connetation/T3wtkBase/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:variable name="audioLabel">{conn:aiAlt(file: file, alt: file.title)}</f:variable>
+<figure class="audio">
+    <conn:aiLabel file="{file}" mode="notice">
+        <div class="audio-embed">
+            <f:if condition="{audioLabel}">
+                <f:then>
+                    <f:media class="audio-embed-item" file="{file}" width="{dimensions.width}" height="{dimensions.height}" title="{file.title}" additionalAttributes="{'aria-label': audioLabel}" />
+                </f:then>
+                <f:else>
+                    <f:media class="audio-embed-item" file="{file}" width="{dimensions.width}" height="{dimensions.height}" title="{file.title}" />
+                </f:else>
+            </f:if>
+        </div>
+    </conn:aiLabel>
+    <f:if condition="{file.description}">
+        <figcaption class="audio-caption">
+            {file.description -> f:format.nl2br()}
+        </figcaption>
+    </f:if>
+</figure>
+</html>
